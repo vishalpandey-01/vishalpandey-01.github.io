@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trupti 😼</title>
+
+<style>
+* { box-sizing: border-box; user-select: none; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff7a9c, #ffb3c6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.card, .final {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  padding: 30px 22px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+.final { display: none; }
+
+h1 { font-size: 22px; margin-bottom: 18px; }
+
+.btn-area { position: relative; height: 150px; }
+
+button {
+  padding: 14px 26px;
+  font-size: 16px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  position: absolute;
+  transition: all 0.25s ease;
+}
+
+#yes { background: #2ecc71; color: white; left: 18%; bottom: 20px; }
+#no { background: #e74c3c; color: white; left: 55%; bottom: 20px; }
+
+/* Kitty styling */
+.kitty {
+  width: 90px;
+  position: absolute;
+  top: -45px;
+  right: -15px;
+  transition: transform 0.2s ease;
+}
+
+.kitty.react { transform: rotate(-10deg) scale(1.1); }
+
+.kitty-final { width: 150px; margin-bottom: 12px; }
+
+.final h1 { font-size: 28px; margin-bottom: 8px; }
+.final p { font-size: 16px; color: #444; }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <img id="kitty" class="kitty"
+       src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHJkNW4waXI2aHB4bHR3NWFzY3M0cm5sMnNxcW13dzNsandpdHc1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/gjHkRHSuHqu99y9Yjt/giphy.gif"
+       alt="Kitty">
+
+  <h1 id="text">Trupti, will you be my Valentine? 💖</h1>
+
+  <div class="btn-area">
+    <button id="yes">YES 😍</button>
+    <button id="no">NO 🙄</button>
+  </div>
+</div>
+
+<div class="final" id="final">
+  <img class="kitty-final"
+       src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eXl4MzMxZmo1dDJlZG11dHdvOG42Mm1nem9hZ3FpbzQxY3h5MDl5dSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif"
+       alt="Happy Kitty">
+  <h1>Smart choice 😌💖</h1>
+  <p>See you this Valentine 😘</p>
+</div>
+
+<audio id="sound" preload="auto">
+  <source src="https://www.myinstants.com/media/sounds/vine-boom.mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const text = document.getElementById("text");
+const area = document.querySelector(".btn-area");
+const sound = document.getElementById("sound");
+const kitty = document.getElementById("kitty");
+
+let noScale = 1, yesScale = 1, msgIndex = 0, kittyIndex = 0;
+
+const messages = [
+  "NO is not an option 💀",
+  "Wrong choice detected 😭",
+  "This button is for decoration 🙃",
+  "Nice try, still NOPE 😌",
+  "Just press YES already 😏"
+];
+
+const kittyFaces = [
+  "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3em5zbmQyZG1nYzBsNHNtOXU5Z2k1dXJwOGh0ejduanNwdjFkdjk5YyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/25f4aLHYAMpfG3M0Om/giphy.gif",
+  "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWczMnVzb2c0b3kxMnNqdW50Y2NrZDFnYnoycDBmNGo0ZXlwZjg3diZlcD12MV9naWZzX3NlYXJjaCZjdD1n/VeB9ieebylsaN5Jw8p/giphy.gif",
+  "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYW1kaXpxenV2aGhubGJ1ZHpvcjhyNHRvNjhyM2xnMjFqZjk2aDZ0MyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/s3TK4z0Mi4qMWLgd6P/giphy.gif",
+  "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzg0a25nNzN4Y2tpbDAwdXNjdzJ4aWoxOTB4MWhoNHE1aXJoampwNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l1J9u3TZfpmeDLkD6/giphy.gif", // smug
+  "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3Rka3Y4Y2tkdTJmZnd0cmkydWY2bzcyZ2hmeTlqdHN1M21sb3Z0MCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/AjYsTtVxEEBPO/giphy.gif", // facepalm
+  "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzg0a25nNzN4Y2tpbDAwdXNjdzJ4aWoxOTB4MWhoNHE1aXJoampwNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ZebTmyvw85gnm/giphy.gif", // angry
+  "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzI5dDB3dDFjOWZrOGpiOGJvYnQ1Y2UxODA2b3gzb2g1ZmMxZTFhNCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/AAsj7jdrHjtp6/giphy.gif" // judging
+];
+
+function moveNo() {
+  sound.currentTime = 0;
+  sound.play();
+
+  kittyIndex = (kittyIndex + 1) % kittyFaces.length;
+  kitty.src = kittyFaces[kittyIndex];
+
+  kitty.classList.add("react");
+  setTimeout(() => kitty.classList.remove("react"), 200);
+
+  const areaRect = area.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+  noBtn.style.left = Math.random()*(areaRect.width-btnRect.width)+"px";
+  noBtn.style.top = Math.random()*(areaRect.height-btnRect.height)+"px";
+
+  noScale = Math.max(noScale - 0.1, 0.4);
+  noBtn.style.transform = `scale(${noScale})`;
+  yesScale += 0.15;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  text.innerText = messages[msgIndex];
+  msgIndex = (msgIndex + 1) % messages.length;
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", e=>{ e.preventDefault(); moveNo(); });
+
+yesBtn.addEventListener("click", ()=>{
+  document.getElementById("card").style.display="none";
+  document.getElementById("final").style.display="block";
+});
+</script>
+
+</body>
+</html>
